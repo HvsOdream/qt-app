@@ -236,6 +236,8 @@ export default function TeacherPage() {
         <div className="mt-auto px-2 text-xs opacity-80 leading-relaxed break-all">
           {session.user.email}
           <br />
+          <Link href="/bank" className="underline">자격증 문제 은행</Link>
+          {' · '}
           <Link href="/" className="underline">학습 화면으로</Link>
         </div>
       </aside>
