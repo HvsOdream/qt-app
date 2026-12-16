@@ -1,9 +1,20 @@
 // GET /api/admin — BloomLens 관리자 대시보드
 // 새 모델(wrong_note 단일 테이블 + parent_id) 기반 통계
 import { NextRequest, NextResponse } from 'next/server';
+import { timingSafeEqual } from 'crypto';
 import { getServiceClient } from '@/lib/supabase';
 
-const ADMIN_SECRET = process.env.ADMIN_SECRET || 'qt-admin-2024';
+// 관리자 비밀번호는 서버 환경변수 ADMIN_SECRET 에만 둔다. 기본값을 두지 않는다
+// (저장소가 공개라 코드에 적힌 값은 누구나 볼 수 있다).
+function checkSecret(given: string | null): 'ok' | 'unset' | 'wrong' {
+  const secret = process.env.ADMIN_SECRET || '';
+  if (!secret) return 'unset';
+  let typed = given || '';
+  try { typed = decodeURIComponent(typed); } catch { /* 그대로 비교 */ }
+  const a = Buffer.from(typed);
+  const b = Buffer.from(secret);
+  return a.length === b.length && timingSafeEqual(a, b) ? 'ok' : 'wrong';
+}
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 interface NoteRow {
@@ -20,9 +31,15 @@ interface NoteRow {
 }
 
 export async function GET(req: NextRequest) {
-  const auth = req.headers.get('x-admin-secret');
-  if (auth !== ADMIN_SECRET) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const auth = checkSecret(req.headers.get('x-admin-secret'));
+  if (auth === 'unset') {
+    return NextResponse.json(
+      { error: '관리자 비밀번호가 설정되지 않았습니다. 서버 환경변수 ADMIN_SECRET 을 넣어 주세요.' },
+      { status: 503 },
+    );
+  }
+  if (auth === 'wrong') {
+    return NextResponse.json({ error: '비밀번호가 틀렸습니다' }, { status: 401 });
   }
 
   const supabase = getServiceClient();

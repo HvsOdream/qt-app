@@ -64,7 +64,7 @@ export async function GET(request: NextRequest) {
 
     const supabase = getServiceClient();
 
-    let query = supabase
+    const query = supabase
       .from('question_bank')
       .select('*', { count: 'exact' })
       .order('created_at', { ascending: false });
