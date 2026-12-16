@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BloomLens (qt-app)
 
-## Getting Started
+오답노트와 유사문제 생성으로 공부하는 학습 앱입니다. Next.js(App Router)와 Supabase로 만들었고 Vercel에 배포합니다.
 
-First, run the development server:
+## 화면
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| 주소 | 누가 | 하는 일 |
+|---|---|---|
+| `/` | 학생 | 문제 스캔, 오답노트, 유사문제 풀이 |
+| `/teacher` | 교수자 | 학습 트랙 만들기, 학생 학습 현황 |
+| `/bank` | 교수자 | 자격증 기출 문제 통합 은행 (가져오기, 검수, 내보내기) |
+| `/lab` | 실험 참가자 | 실험용 화면 |
+| `/admin` | 운영자 | 가입자와 사용량 통계 |
+
+## 자격증 문제 은행 (`/bank`)
+
+여러 곳에 흩어진 자격증 문항을 한곳에 모아 검수하고, QuestAI `questions` 형식으로 내보냅니다.
+
+1. **가져오기**: CSV·TSV·JSON 기출 파일을 올리거나, 앱에 이미 쌓인 주제 생성 문제와 오답노트를 과목 단위로 가져옵니다. 본문과 보기가 같은 문항은 자동으로 건너뛰고, 표현만 다른 문항은 "중복 의심"으로 표시합니다.
+2. **검수**: 한 문항씩 고치고 승인·보류·폐기합니다. 정답이 없거나 보기와 맞지 않는 문항이 먼저 나오고, 그런 문항은 승인되지 않습니다.
+3. **현황**: 시험마다 승인 300문항, 과목마다 30문항을 목표로 진행률을 보여 줍니다.
+4. **내보내기**: 승인한 문항을 JSON(이관용)이나 CSV(엑셀 확인용)로 내려받습니다.
+
+처음 쓰기 전에 `supabase_migration_cert_bank.sql`을 Supabase SQL Editor에서 한 번 실행합니다. 교수자 계정(`TEACHER_EMAILS`)으로 로그인해야 열립니다.
+
+파일의 첫 줄에는 열 이름을 적습니다. `/bank`의 "양식 내려받기"로 견본을 받을 수 있습니다.
+
+```
+시험,연도,회차,번호,과목,문제,보기1,보기2,보기3,보기4,정답,해설,난이도
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+중복 의심 기준은 `src/lib/bank/types.ts`의 `DUP_THRESHOLD`(기본 0.6)입니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 환경변수
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 이름 | 쓰는 곳 |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 로그인 |
+| `SUPABASE_SERVICE_KEY` | 서버 API (브라우저에 노출하지 않음) |
+| `CLAUDE_API_KEY` | 문제 읽기와 유사문제 생성 |
+| `TEACHER_EMAILS` | 교수자 화면과 문제 은행을 쓸 수 있는 이메일 (쉼표로 구분) |
+| `ADMIN_SECRET` | `/admin` 비밀번호. 넣지 않으면 `/admin`이 열리지 않음 |
 
-## Learn More
+## 개발
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # 문제 은행 자동 테스트
+npm run lint
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Supabase 없이 문제 은행 화면만 띄워 보려면 `BANK_DEV_MODE=1 npm run dev`로 실행합니다. 로그인 없이 메모리에만 저장하며, 운영 빌드에서는 이 값이 무시됩니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+DB 스키마 변경은 저장소 맨 위의 `supabase_migration_*.sql` 파일에 있습니다.

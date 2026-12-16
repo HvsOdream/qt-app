@@ -28,8 +28,6 @@ interface Totals {
   active_24h: number;
 }
 
-const ADMIN_SECRET = process.env.NEXT_PUBLIC_ADMIN_SECRET || 'qt-admin-2024';
-
 export default function AdminPage() {
   const [password, setPassword] = useState('');
   const [authed, setAuthed] = useState(false);
@@ -44,11 +42,13 @@ export default function AdminPage() {
     setError('');
     try {
       const res = await fetch('/api/admin', {
-        headers: { 'x-admin-secret': ADMIN_SECRET },
+        // 비밀번호는 서버에서 확인한다. 화면 코드에는 비밀번호를 두지 않는다.
+        headers: { 'x-admin-secret': encodeURIComponent(password) },
       });
       if (!res.ok) {
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         setError(data.error || '오류 발생');
+        setAuthed(false);
         return;
       }
       const data = await res.json();
@@ -59,15 +59,16 @@ export default function AdminPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [password]);
 
   useEffect(() => {
     if (authed) fetchUsers();
   }, [authed, fetchUsers]);
 
   function handleLogin() {
-    if (password === ADMIN_SECRET) setAuthed(true);
-    else setError('비밀번호가 틀렸습니다');
+    if (!password) { setError('비밀번호를 입력해 주세요'); return; }
+    setError('');
+    setAuthed(true);
   }
 
   function fmtDate(d: string | null) {
