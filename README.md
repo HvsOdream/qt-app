@@ -11,6 +11,20 @@
 | `/bank` | 교수자 | 자격증 기출 문제 통합 은행 (가져오기, 검수, 내보내기) |
 | `/lab` | 실험 참가자 | 실험용 화면 |
 | `/admin` | 운영자 | 가입자와 사용량 통계 |
+| `/quest` | 학생 | QuestAI 입구: 로그인, 프로필(학과·학년), 홈 |
+
+## QuestAI (`/quest`)
+
+진로 목적을 정하고 학내 AI의 추천으로 다음 할 일을 이어 가는 서비스입니다. 기능을 하나씩 붙이는 중이며, 지금은 로그인과 프로필 단계까지 있습니다.
+
+- 로그인은 기존 계정(이메일+비밀번호, Google)을 그대로 씁니다. 로그인을 마치면 `/quest`로 돌아옵니다.
+- 처음 들어오면 이름·학과·학년·진로 고민 정도를 묻습니다. `quest_profiles` 테이블에 저장합니다.
+- 교수자(`TEACHER_EMAILS`)는 홈에 교수자 메뉴가 보입니다.
+- API: `GET /api/quest/me`(역할·프로필·다음 단계), `PUT /api/quest/profile`(프로필 저장). 로직은 `src/lib/quest/`.
+
+처음 쓰기 전에 `supabase_migration_quest.sql`을 Supabase SQL Editor에서 한 번 실행합니다.
+
+Supabase 없이 띄워 보려면 `QUEST_DEV_MODE=1 npm run dev`로 실행합니다. 로그인 없이 메모리에만 저장하며, 운영 빌드에서는 이 값이 무시됩니다.
 
 ## 자격증 문제 은행 (`/bank`)
 
@@ -46,7 +60,7 @@
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm test         # 문제 은행 자동 테스트
+npm test         # 문제 은행·QuestAI 자동 테스트
 npm run lint
 npm run build
 ```

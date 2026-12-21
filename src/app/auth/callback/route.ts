@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
+// 로그인 뒤 돌아갈 수 있는 화면. 로그인을 시작한 화면이 qt_next 쿠키에 적어 둔다.
+const NEXT_ALLOWED = ['/quest'];
+
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
@@ -20,6 +23,12 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(`${origin}/auth/reset-password`);
   }
 
-  // 일반 로그인 → 메인으로
+  // 일반 로그인 → 로그인을 시작한 화면으로, 없으면 메인으로
+  const next = request.cookies.get('qt_next')?.value || '';
+  if (NEXT_ALLOWED.includes(next)) {
+    const res = NextResponse.redirect(`${origin}${next}`);
+    res.cookies.delete('qt_next');
+    return res;
+  }
   return NextResponse.redirect(origin);
 }
