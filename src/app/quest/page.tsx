@@ -2,16 +2,16 @@
 
 // QuestAI 입구: 로그인 → 프로필 → 홈. 기능을 하나씩 붙여 가는 뼈대다.
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 import { CLARITY_LABEL, type QuestProfile, type QuestRole } from '@/lib/quest/types';
 import { LoginScreen } from './login';
 import { ProfileForm } from './profile';
+import { TeacherTools } from './teacher-tools';
 import { btnGhost, btnPrimary, json } from './ui';
 
 interface Me {
-  user: { id: string; email: string | null };
+  user: { id: string; email: string | null; studentNo: string | null };
   role: QuestRole;
   profile: QuestProfile | null;
   devMode: boolean;
@@ -133,20 +133,13 @@ export default function QuestPage() {
           <dl className="text-sm space-y-1">
             <div className="flex gap-2"><dt className="w-20 shrink-0 text-slate-500">학과·학년</dt><dd>{p.department} {p.grade}학년</dd></div>
             <div className="flex gap-2"><dt className="w-20 shrink-0 text-slate-500">진로</dt><dd>{CLARITY_LABEL[p.career_clarity]}</dd></div>
+            {me.user.studentNo && <div className="flex gap-2"><dt className="w-20 shrink-0 text-slate-500">학번</dt><dd>{me.user.studentNo}</dd></div>}
             {me.user.email && <div className="flex gap-2"><dt className="w-20 shrink-0 text-slate-500">계정</dt><dd className="break-all">{me.user.email}</dd></div>}
           </dl>
           <button onClick={() => setEditing(true)} className={btnGhost}>내 정보 고치기</button>
         </section>
 
-        {me.role === 'teacher' && (
-          <section className="bg-white rounded-2xl shadow-sm p-5 space-y-3">
-            <h2 className="font-extrabold">교수자 메뉴</h2>
-            <div className="flex gap-2">
-              <Link href="/teacher" className={`${btnGhost} flex-1 flex items-center justify-center`}>학습 현황</Link>
-              <Link href="/bank" className={`${btnGhost} flex-1 flex items-center justify-center`}>문제 은행</Link>
-            </div>
-          </section>
-        )}
+        {me.role === 'teacher' && <TeacherTools api={api} />}
 
         <section className="bg-white rounded-2xl shadow-sm p-5 space-y-3">
           <h2 className="font-extrabold">곧 열리는 단계</h2>

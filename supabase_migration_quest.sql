@@ -20,3 +20,13 @@ CREATE INDEX IF NOT EXISTS idx_quest_profiles_dept ON quest_profiles (department
 -- RLS: 정책을 두지 않는다 → 브라우저에서 직접 접근 불가.
 -- 모든 접근은 API Route(service_role)에서 로그인 사용자를 확인한 뒤 이루어진다.
 ALTER TABLE quest_profiles ENABLE ROW LEVEL SECURITY;
+
+-- 학번으로 가입한 학생 계정. 학생은 참여 코드 + 학번 + 비밀번호로 가입하고, 학번 + 비밀번호로 로그인한다.
+-- 로그인 계정 자체는 auth.users에 있고(메일을 보내지 않는 내부 주소), 여기에는 학번과 계정의 연결만 둔다.
+CREATE TABLE IF NOT EXISTS quest_students (
+  student_no  text PRIMARY KEY,
+  user_id     text NOT NULL UNIQUE,
+  created_at  timestamptz DEFAULT now()
+);
+
+ALTER TABLE quest_students ENABLE ROW LEVEL SECURITY;

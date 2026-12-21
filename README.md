@@ -17,10 +17,11 @@
 
 진로 목적을 정하고 학내 AI의 추천으로 다음 할 일을 이어 가는 서비스입니다. 기능을 하나씩 붙이는 중이며, 지금은 로그인과 프로필 단계까지 있습니다.
 
-- 로그인은 기존 계정(이메일+비밀번호, Google)을 그대로 씁니다. 로그인을 마치면 `/quest`로 돌아옵니다.
+- 학생은 처음에 참여 코드(교수자가 `/teacher`에서 만든 과정의 코드) + 학번 + 비밀번호로 가입하고, 다음부터 학번 + 비밀번호로 로그인합니다. 이메일은 받지 않습니다.
+- 교수자는 기존 이메일 계정(이메일+비밀번호, Google)으로 로그인합니다. 로그인을 마치면 `/quest`로 돌아옵니다.
+- 학생이 비밀번호를 잊으면 교수자가 홈의 교수자 메뉴에서 임시 비밀번호로 바꿔 줍니다(자기 과정 학생만).
 - 처음 들어오면 이름·학과·학년·진로 고민 정도를 묻습니다. `quest_profiles` 테이블에 저장합니다.
-- 교수자(`TEACHER_EMAILS`)는 홈에 교수자 메뉴가 보입니다.
-- API: `GET /api/quest/me`(역할·프로필·다음 단계), `PUT /api/quest/profile`(프로필 저장). 로직은 `src/lib/quest/`.
+- API: `POST /api/quest/join`(학생 가입), `GET /api/quest/me`(역할·프로필·다음 단계), `PUT /api/quest/profile`(프로필 저장), `POST /api/quest/teacher/reset-password`. 로직은 `src/lib/quest/`.
 
 처음 쓰기 전에 `supabase_migration_quest.sql`을 Supabase SQL Editor에서 한 번 실행합니다.
 
