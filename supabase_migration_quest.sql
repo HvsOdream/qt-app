@@ -43,3 +43,15 @@ CREATE TABLE IF NOT EXISTS quest_purposes (
 );
 
 ALTER TABLE quest_purposes ENABLE ROW LEVEL SECURITY;
+
+-- AI 맞춤 계획(첫 3걸음). 걸음은 규칙으로 고르고 이유 문장은 AI가 쓴다.
+-- basis(학과·학년·목적)가 달라지면 다시 만든다. 같으면 저장된 것을 그대로 쓴다.
+CREATE TABLE IF NOT EXISTS quest_plans (
+  user_id     text PRIMARY KEY,
+  steps       jsonb NOT NULL,                      -- [{ kind, title, detail, reason }]
+  basis       text NOT NULL,
+  ai_written  boolean NOT NULL DEFAULT false,      -- 이유를 AI가 썼는지, 기본 문장인지
+  created_at  timestamptz DEFAULT now()
+);
+
+ALTER TABLE quest_plans ENABLE ROW LEVEL SECURITY;

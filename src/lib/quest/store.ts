@@ -2,6 +2,7 @@
 // 화면과 API는 이 인터페이스만 보므로, 나중에 DB를 옮겨도(Azure 등) 여기만 바꾸면 된다.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getServiceClient } from '@/lib/supabase';
+import type { PlanStep, QuestPlan } from './plan';
 import type { ProfileInput, PurposeInput, QuestProfile, QuestPurpose } from './types';
 
 export interface QuestStore {
@@ -9,6 +10,8 @@ export interface QuestStore {
   saveProfile(userId: string, input: ProfileInput): Promise<QuestProfile>;
   getPurpose(userId: string): Promise<QuestPurpose | null>;
   savePurpose(userId: string, input: PurposeInput): Promise<QuestPurpose>;
+  getPlan(userId: string): Promise<QuestPlan | null>;
+  savePlan(userId: string, plan: { steps: PlanStep[]; basis: string; ai_written: boolean }): Promise<QuestPlan>;
 }
 
 export class MemoryQuestStore implements QuestStore {
@@ -37,8 +40,21 @@ export class MemoryQuestStore implements QuestStore {
     this.purposes.set(userId, row);
     return row;
   }
+
+  plans = new Map<string, QuestPlan>();
+
+  async getPlan(userId: string) {
+    return this.plans.get(userId) ?? null;
+  }
+
+  async savePlan(userId: string, plan: { steps: PlanStep[]; basis: string; ai_written: boolean }) {
+    const row: QuestPlan = { user_id: userId, ...plan, created_at: new Date().toISOString() };
+    this.plans.set(userId, row);
+    return row;
+  }
 }
 
+const PLAN_COLUMNS = 'user_id, steps, basis, ai_written, created_at';
 const PURPOSE_COLUMNS = 'user_id, undecided, career_id, career_name, statement, reason, updated_at';
 const COLUMNS = 'user_id, name, department, grade, career_clarity, created_at, updated_at';
 
@@ -77,6 +93,23 @@ export class SupabaseQuestStore implements QuestStore {
       .single();
     if (error) throw new Error(error.message);
     return data as QuestPurpose;
+  }
+
+  async getPlan(userId: string) {
+    const { data, error } = await this.db
+      .from('quest_plans').select(PLAN_COLUMNS).eq('user_id', userId).maybeSingle();
+    if (error) throw new Error(error.message);
+    return (data as QuestPlan | null) ?? null;
+  }
+
+  async savePlan(userId: string, plan: { steps: PlanStep[]; basis: string; ai_written: boolean }) {
+    const { data, error } = await this.db
+      .from('quest_plans')
+      .upsert({ user_id: userId, ...plan, created_at: new Date().toISOString() }, { onConflict: 'user_id' })
+      .select(PLAN_COLUMNS)
+      .single();
+    if (error) throw new Error(error.message);
+    return data as QuestPlan;
   }
 }
 

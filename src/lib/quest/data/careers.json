@@ -17,7 +17,30 @@
     "AICE Associate",
     "AWS Certified AI Practitioner",
     "정보처리산업기사"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "프로그래밍기초Ⅱ",
+     "semester": "1-2"
+    },
+    {
+     "name": "인공지능응용프로그래밍",
+     "semester": null
+    },
+    {
+     "name": "생성형인공지능",
+     "semester": "3-1"
+    },
+    {
+     "name": "AI클라우드활용",
+     "semester": "3-1"
+    },
+    {
+     "name": "AI플랫폼활용",
+     "semester": null
+    }
+   ],
+   "portfolio": "배포된 RAG 챗봇, 사용 데모 영상, GitHub 코드와 설계 설명"
   },
   {
    "id": "ml",
@@ -35,7 +58,30 @@
     "AICE Associate",
     "AICE Professional",
     "ADsP"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "AI&게임 기초수학",
+     "semester": "1-1"
+    },
+    {
+     "name": "프로그래밍기초Ⅱ",
+     "semester": "1-2"
+    },
+    {
+     "name": "머신러닝",
+     "semester": null
+    },
+    {
+     "name": "딥러닝실습",
+     "semester": "2-2"
+    },
+    {
+     "name": "데이터마이닝",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "공개 데이터 대회 참가 기록, 모델 비교 실험 리포트"
   },
   {
    "id": "da",
@@ -53,7 +99,26 @@
     "SQLD",
     "ADsP",
     "빅데이터분석기사 (졸업 후)"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "데이터분석기획",
+     "semester": null
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "빅데이터분석실습(R)",
+     "semester": "2-2"
+    },
+    {
+     "name": "데이터마이닝",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "공개 데이터 분석 보고서, 게임 지표 대시보드"
   },
   {
    "id": "mlops",
@@ -71,7 +136,26 @@
     "AWS Certified Cloud Practitioner",
     "리눅스마스터 2급",
     "네트워크관리사 2급"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "컴퓨터사이언스입문",
+     "semester": "1-1"
+    },
+    {
+     "name": "네트워크실무",
+     "semester": "2-2"
+    },
+    {
+     "name": "AI클라우드활용",
+     "semester": "3-1"
+    },
+    {
+     "name": "AI플랫폼활용",
+     "semester": null
+    }
+   ],
+   "portfolio": "클라우드에 배포한 AI API와 아키텍처 구성도"
   },
   {
    "id": "phys",
@@ -88,7 +172,26 @@
    "certs": [
     "정보처리산업기사",
     "AICE Professional"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "프로그래밍기초Ⅰ",
+     "semester": "1-1"
+    },
+    {
+     "name": "딥러닝실습",
+     "semester": "2-2"
+    },
+    {
+     "name": "유전알고리즘",
+     "semester": "2-2"
+    },
+    {
+     "name": "피지컬AI",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "실제 기기가 움직이는 영상, 시뮬레이션 데모"
   },
   {
    "id": "aidata",
@@ -105,7 +208,22 @@
     "AICE Basic",
     "AICE Associate",
     "컴퓨터활용능력 2급"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "인공지능의 이해",
+     "semester": "1-1"
+    },
+    {
+     "name": "데이터분석기획",
+     "semester": null
+    },
+    {
+     "name": "생성형인공지능",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "직접 구축한 데이터셋과 품질 가이드 문서"
   },
   {
    "id": "gclient",
@@ -123,7 +241,30 @@
     "Unity Certified User: Programmer",
     "Unity Certified Associate: Programmer",
     "게임프로그래밍전문가"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "객체지향프로그래밍(C#)",
+     "semester": "1-2"
+    },
+    {
+     "name": "자료구조와알고리즘",
+     "semester": "1-2"
+    },
+    {
+     "name": "게임엔진활용",
+     "semester": null
+    },
+    {
+     "name": "2D게임프로그래밍",
+     "semester": null
+    },
+    {
+     "name": "3D게임프로그래밍",
+     "semester": "2-2"
+    }
+   ],
+   "portfolio": "플레이 가능한 빌드, 플레이 영상, 핵심 코드 설명 문서"
   },
   {
    "id": "gserver",
@@ -142,7 +283,26 @@
     "SQLD",
     "네트워크관리사 2급",
     "리눅스마스터 2급"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "자료구조와알고리즘",
+     "semester": "1-2"
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "네트워크실무",
+     "semester": "2-2"
+    },
+    {
+     "name": "게임서버프로그래밍",
+     "semester": null
+    }
+   ],
+   "portfolio": "멀티플레이 데모, 서버 구조도, 부하 테스트 결과"
   },
   {
    "id": "gplan",
@@ -159,7 +319,26 @@
    "certs": [
     "게임기획전문가",
     "컴퓨터활용능력 2급"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "게임기획의 이해",
+     "semester": "1-2"
+    },
+    {
+     "name": "게임기획서작성",
+     "semester": null
+    },
+    {
+     "name": "게임스토리보드",
+     "semester": "2-2"
+    },
+    {
+     "name": "게임레벨디자인",
+     "semester": null
+    }
+   ],
+   "portfolio": "기획서 묶음, 데이터 테이블, 엔진으로 만든 레벨 플레이 영상"
   },
   {
    "id": "gqa",
@@ -175,7 +354,22 @@
    "certs": [
     "ISTQB CTFL",
     "정보처리기능사"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "게임엔진활용",
+     "semester": null
+    },
+    {
+     "name": "캡스톤디자인프로젝트Ⅱ",
+     "semester": "3-1"
+    },
+    {
+     "name": "게임운영과테스팅",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "테스트 계획서와 버그 리포트 샘플, 캡스톤 프로젝트 QA 기록"
   },
   {
    "id": "glive",
@@ -192,7 +386,22 @@
     "ADsP",
     "SQLD",
     "컴퓨터활용능력 2급"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "데이터분석기획",
+     "semester": null
+    },
+    {
+     "name": "게임출시와마케팅",
+     "semester": "3-2"
+    },
+    {
+     "name": "게임운영과테스팅",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "가상 게임의 운영 계획서와 지표 분석 리포트"
   },
   {
    "id": "ugc",
@@ -205,7 +414,22 @@
     "커뮤니티 운영",
     "수익 지표 관리"
    ],
-   "certs": []
+   "certs": [],
+   "courses": [
+    {
+     "name": "게임엔진활용",
+     "semester": null
+    },
+    {
+     "name": "크리에이터플랫폼게임개발",
+     "semester": "3-1"
+    },
+    {
+     "name": "게임출시와마케팅",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "공개한 게임 링크, 방문자·수익 지표"
   },
   {
    "id": "gai",
@@ -222,7 +446,26 @@
    "certs": [
     "Unity Certified Associate: Programmer",
     "AICE Associate"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "인공지능응용프로그래밍",
+     "semester": null
+    },
+    {
+     "name": "게임AI에이전트설계",
+     "semester": "2-2"
+    },
+    {
+     "name": "3D게임프로그래밍",
+     "semester": "2-2"
+    },
+    {
+     "name": "생성형인공지능",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "지능형 NPC 데모 영상과 구조 설명"
   },
   {
    "id": "web",
@@ -239,7 +482,22 @@
    "certs": [
     "정보처리산업기사",
     "SQLD"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "웹콘텐츠프로그래밍기초",
+     "semester": "2-1"
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "웹콘텐츠프로그래밍실무",
+     "semester": "2-2"
+    }
+   ],
+   "portfolio": "배포된 웹 서비스와 GitHub 저장소"
   },
   {
    "id": "backend",
@@ -256,7 +514,26 @@
     "정보처리산업기사",
     "SQLD",
     "리눅스마스터 2급"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "자료구조와알고리즘",
+     "semester": "1-2"
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "응용프로그래밍역량강화",
+     "semester": "2-1"
+    },
+    {
+     "name": "웹콘텐츠프로그래밍실무",
+     "semester": "2-2"
+    }
+   ],
+   "portfolio": "API 문서, DB 설계서, 배포된 서버"
   },
   {
    "id": "si",
@@ -274,7 +551,30 @@
     "SQLD",
     "COS Pro 2급",
     "정보처리기사 (졸업 후)"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "객체지향프로그래밍(C#)",
+     "semester": "1-2"
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "응용프로그래밍역량강화",
+     "semester": "2-1"
+    },
+    {
+     "name": "심화프로그래밍역량강화",
+     "semester": "3-1"
+    },
+    {
+     "name": "AI&GAME 직무역량강화",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "취득 자격증과 캡스톤 업무 시스템 프로젝트"
   },
   {
    "id": "infra",
@@ -292,7 +592,22 @@
     "리눅스마스터 2급",
     "AWS Certified Cloud Practitioner",
     "정보처리산업기사"
-   ]
+   ],
+   "courses": [
+    {
+     "name": "컴퓨터사이언스입문",
+     "semester": "1-1"
+    },
+    {
+     "name": "네트워크실무",
+     "semester": "2-2"
+    },
+    {
+     "name": "AI클라우드활용",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "직접 구축한 서버·네트워크 구성도와 운영 기록"
   },
   {
    "id": "startup",
@@ -305,7 +620,30 @@
     "마케팅",
     "지표 기반 개선"
    ],
-   "certs": []
+   "certs": [],
+   "courses": [
+    {
+     "name": "캡스톤디자인프로젝트Ⅰ",
+     "semester": "2-2"
+    },
+    {
+     "name": "AI&GAME 취업과창업",
+     "semester": "3-1"
+    },
+    {
+     "name": "캡스톤디자인프로젝트Ⅱ",
+     "semester": "3-1"
+    },
+    {
+     "name": "게임출시와마케팅",
+     "semester": "3-2"
+    },
+    {
+     "name": "캡스톤디자인프로젝트Ⅲ",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "출시 제품, 사업계획서, 지원사업 선정 이력"
   }
  ]
 }

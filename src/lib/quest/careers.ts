@@ -9,6 +9,8 @@ export interface Career {
   desc: string;
   skills: string[];
   certs: string[];
+  courses: { name: string; semester: string | null }[];  // 핵심 교과목과 개설 학기("1-2")
+  portfolio: string;  // 이 진로에서 보여 줄 결과물
 }
 
 const BY_DEPARTMENT = data as Record<string, Career[]>;

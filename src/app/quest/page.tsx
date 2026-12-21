@@ -8,8 +8,9 @@ import { CLARITY_LABEL, type QuestProfile, type QuestPurpose, type QuestRole } f
 import { LoginScreen } from './login';
 import { ProfileForm } from './profile';
 import { PurposeForm } from './purpose';
+import { PlanIntro, PlanSteps, usePlan } from './plan';
 import { TeacherTools } from './teacher-tools';
-import { btnGhost, btnPrimary, json } from './ui';
+import { btnGhost, btnPrimary, json, type Api } from './ui';
 
 interface Me {
   user: { id: string; email: string | null; studentNo: string | null };
@@ -22,7 +23,6 @@ type Gate = 'checking' | 'login' | 'ready' | 'error';
 
 // 앞으로 붙일 기능. 만들어지는 대로 홈에서 열린다.
 const COMING = [
-  { title: 'AI 맞춤 계획', desc: '학과·학년·목적에 맞춘 첫 계획 3걸음을 받습니다.' },
   { title: '스킬트리', desc: '해 온 일이 스킬과 업적으로 쌓입니다.' },
   { title: '자격증 학습', desc: 'AI가 추천한 자격증을 짧은 퀘스트로 공부합니다.' },
 ];
@@ -42,6 +42,7 @@ export default function QuestPage() {
   const [me, setMe] = useState<Me | null>(null);
   const [editing, setEditing] = useState<'profile' | 'purpose' | null>(null);
   const [message, setMessage] = useState('');
+  const [intro, setIntro] = useState(false); // 목적을 정한 직후 계획 화면을 한 번 보여 준다
 
   useEffect(() => {
     if (!supabase) return;
@@ -122,14 +123,32 @@ export default function QuestPage() {
         api={api}
         profile={me.profile}
         initial={me.purpose}
-        onSaved={(purpose) => { setMe({ ...me, purpose }); setEditing(null); }}
+        onSaved={(purpose) => { setMe({ ...me, purpose }); setEditing(null); setIntro(true); }}
         onCancel={me.purpose ? () => setEditing(null) : undefined}
       />
     );
   }
 
-  const p = me.profile;
-  const purpose = me.purpose;
+  return (
+    <Home
+      me={me} profile={me.profile} purpose={me.purpose} api={api}
+      intro={intro} onIntroDone={() => setIntro(false)}
+      onEdit={setEditing} onLogout={logout}
+    />
+  );
+}
+
+function Home({
+  me, profile: p, purpose, api, intro, onIntroDone, onEdit, onLogout,
+}: {
+  me: Me; profile: QuestProfile; purpose: QuestPurpose; api: Api;
+  intro: boolean; onIntroDone: () => void;
+  onEdit: (what: 'profile' | 'purpose') => void; onLogout: () => void;
+}) {
+  // 학과·학년·목적이 바뀌면 계획을 다시 받는다
+  const plan = usePlan(api, `${p.department}|${p.grade}|${purpose.updated_at}`);
+  if (intro) return <PlanIntro name={p.name} state={plan.state} retry={plan.retry} onDone={onIntroDone} />;
+
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="bg-white border-b border-slate-200">
@@ -137,7 +156,7 @@ export default function QuestPage() {
           <p className="text-lg font-black text-[#1B3F8B]">QuestAI</p>
           {me.devMode
             ? <span className="text-xs text-slate-500">개발 모드 (로그인 없음)</span>
-            : <button onClick={logout} className="text-sm text-slate-600 underline">로그아웃</button>}
+            : <button onClick={onLogout} className="text-sm text-slate-600 underline">로그아웃</button>}
         </div>
       </header>
 
@@ -155,9 +174,14 @@ export default function QuestPage() {
               {purpose.reason && <p className="text-sm opacity-90 break-keep">“{purpose.reason}”</p>}
             </>
           )}
-          <button onClick={() => setEditing('purpose')} className="h-11 px-4 rounded-lg bg-white text-[#1B3F8B] text-sm font-bold hover:bg-slate-100 transition">
+          <button onClick={() => onEdit('purpose')} className="h-11 px-4 rounded-lg bg-white text-[#1B3F8B] text-sm font-bold hover:bg-slate-100 transition">
             {purpose.undecided ? '목적 정하기' : '목적 바꾸기'}
           </button>
+        </section>
+
+        <section className="bg-white rounded-2xl shadow-sm p-5 space-y-4">
+          <h2 className="font-extrabold">학내 AI가 고른 내 계획</h2>
+          <PlanSteps state={plan.state} retry={plan.retry} />
         </section>
 
         <section className="bg-white rounded-2xl shadow-sm p-5 space-y-3">
@@ -168,7 +192,7 @@ export default function QuestPage() {
             {me.user.studentNo && <div className="flex gap-2"><dt className="w-20 shrink-0 text-slate-500">학번</dt><dd>{me.user.studentNo}</dd></div>}
             {me.user.email && <div className="flex gap-2"><dt className="w-20 shrink-0 text-slate-500">계정</dt><dd className="break-all">{me.user.email}</dd></div>}
           </dl>
-          <button onClick={() => setEditing('profile')} className={btnGhost}>내 정보 고치기</button>
+          <button onClick={() => onEdit('profile')} className={btnGhost}>내 정보 고치기</button>
         </section>
 
         {me.role === 'teacher' && <TeacherTools api={api} />}
