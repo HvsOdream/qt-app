@@ -19,6 +19,7 @@ beforeEach(() => {
   vi.unstubAllEnvs();
   vi.stubEnv('QUEST_DEV_MODE', '1');
   getMemoryStore().profiles.clear();
+  getMemoryStore().purposes.clear();
 });
 
 describe('권한', () => {
@@ -46,15 +47,15 @@ describe('프로필', () => {
     expect(data.role).toBe('student');
   });
 
-  it('저장하면 홈 단계로 넘어가고 다시 조회해도 남아 있다', async () => {
+  it('저장하면 목적 단계로 넘어가고 다시 조회해도 남아 있다', async () => {
     const saved = await profilePUT(req('/api/quest/profile', 'PUT', { ...GOOD, name: '  서연  ', grade: '1' }));
     expect(saved.status).toBe(200);
     const body = await saved.json();
     expect(body.profile).toMatchObject({ ...GOOD, user_id: 'dev' });
-    expect(body.step).toBe('home');
+    expect(body.step).toBe('purpose');
     const me = await (await meGET(req('/api/quest/me'))).json();
     expect(me.profile.department).toBe('AI게임융합학과');
-    expect(me.step).toBe('home');
+    expect(me.step).toBe('purpose');
   });
 
   it('다시 저장하면 고쳐지고 처음 만든 때는 그대로다', async () => {

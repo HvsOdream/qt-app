@@ -9,14 +9,18 @@ export async function GET(req: NextRequest) {
   const auth = await questAuth(req);
   if (!auth.ok) return auth.response;
   try {
-    const profile = await auth.store.getProfile(auth.userId);
+    const [profile, purpose] = await Promise.all([
+      auth.store.getProfile(auth.userId),
+      auth.store.getPurpose(auth.userId),
+    ]);
     const studentNo = studentNoOf(auth.email);
     return NextResponse.json({
       // 학번 계정의 내부 주소는 화면에 내보내지 않는다
       user: { id: auth.userId, email: studentNo ? null : auth.email, studentNo },
       role: auth.role,
       profile,
-      step: nextStep(profile),
+      purpose,
+      step: nextStep(profile, purpose),
       devMode: isQuestDevMode(),
     });
   } catch (e) {

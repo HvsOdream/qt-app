@@ -2,11 +2,13 @@
 // 화면과 API는 이 인터페이스만 보므로, 나중에 DB를 옮겨도(Azure 등) 여기만 바꾸면 된다.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getServiceClient } from '@/lib/supabase';
-import type { ProfileInput, QuestProfile } from './types';
+import type { ProfileInput, PurposeInput, QuestProfile, QuestPurpose } from './types';
 
 export interface QuestStore {
   getProfile(userId: string): Promise<QuestProfile | null>;
   saveProfile(userId: string, input: ProfileInput): Promise<QuestProfile>;
+  getPurpose(userId: string): Promise<QuestPurpose | null>;
+  savePurpose(userId: string, input: PurposeInput): Promise<QuestPurpose>;
 }
 
 export class MemoryQuestStore implements QuestStore {
@@ -23,8 +25,21 @@ export class MemoryQuestStore implements QuestStore {
     this.profiles.set(userId, row);
     return row;
   }
+
+  purposes = new Map<string, QuestPurpose>();
+
+  async getPurpose(userId: string) {
+    return this.purposes.get(userId) ?? null;
+  }
+
+  async savePurpose(userId: string, input: PurposeInput) {
+    const row: QuestPurpose = { user_id: userId, ...input, updated_at: new Date().toISOString() };
+    this.purposes.set(userId, row);
+    return row;
+  }
 }
 
+const PURPOSE_COLUMNS = 'user_id, undecided, career_id, career_name, statement, reason, updated_at';
 const COLUMNS = 'user_id, name, department, grade, career_clarity, created_at, updated_at';
 
 export class SupabaseQuestStore implements QuestStore {
@@ -45,6 +60,23 @@ export class SupabaseQuestStore implements QuestStore {
       .single();
     if (error) throw new Error(error.message);
     return data as QuestProfile;
+  }
+
+  async getPurpose(userId: string) {
+    const { data, error } = await this.db
+      .from('quest_purposes').select(PURPOSE_COLUMNS).eq('user_id', userId).maybeSingle();
+    if (error) throw new Error(error.message);
+    return (data as QuestPurpose | null) ?? null;
+  }
+
+  async savePurpose(userId: string, input: PurposeInput) {
+    const { data, error } = await this.db
+      .from('quest_purposes')
+      .upsert({ user_id: userId, ...input, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
+      .select(PURPOSE_COLUMNS)
+      .single();
+    if (error) throw new Error(error.message);
+    return data as QuestPurpose;
   }
 }
 

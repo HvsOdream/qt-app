@@ -10,7 +10,8 @@ export async function PUT(req: NextRequest) {
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
   try {
     const profile = await auth.store.saveProfile(auth.userId, parsed.value);
-    return NextResponse.json({ profile, step: nextStep(profile) });
+    const purpose = await auth.store.getPurpose(auth.userId);
+    return NextResponse.json({ profile, step: nextStep(profile, purpose) });
   } catch (e) {
     return serverError(e);
   }

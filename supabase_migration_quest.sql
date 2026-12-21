@@ -30,3 +30,16 @@ CREATE TABLE IF NOT EXISTS quest_students (
 );
 
 ALTER TABLE quest_students ENABLE ROW LEVEL SECURITY;
+
+-- 진로 목적. 학생마다 하나이며 바꿀 수 있다. undecided = "아직 모르겠어요"로 넘어간 학생.
+CREATE TABLE IF NOT EXISTS quest_purposes (
+  user_id      text PRIMARY KEY,
+  undecided    boolean NOT NULL DEFAULT false,
+  career_id    text,                               -- 학과 선택지에서 골랐으면 그 id
+  career_name  text,
+  statement    text,                               -- 목적 한 줄: "게임 기획자의 역량 갖추기"
+  reason       text,
+  updated_at   timestamptz DEFAULT now()
+);
+
+ALTER TABLE quest_purposes ENABLE ROW LEVEL SECURITY;

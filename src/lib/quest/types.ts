@@ -1,4 +1,5 @@
 // QuestAI 공통 타입과 입력 검사
+import { statementOf, type Career } from './careers';
 
 export type CareerClarity = 'decided' | 'exploring' | 'unknown';
 export type QuestRole = 'student' | 'teacher';
@@ -51,8 +52,55 @@ export function parseProfile(raw: unknown): { ok: true; value: ProfileInput } | 
   return { ok: true, value: { name, department, grade, career_clarity: clarity } };
 }
 
+// ─── 진로 목적 ───
+export interface QuestPurpose {
+  user_id: string;
+  undecided: boolean;          // "아직 모르겠어요"로 넘어간 경우
+  career_id: string | null;    // 학과 선택지에서 골랐으면 그 id, 직접 적었으면 null
+  career_name: string | null;
+  statement: string | null;    // 목적 한 줄: "게임 기획자의 역량 갖추기"
+  reason: string | null;       // 하고 싶은 이유 (선택)
+  updated_at: string;
+}
+
+export type PurposeInput = Omit<QuestPurpose, 'user_id' | 'updated_at'>;
+
+export const CAREER_NAME_MAX = 30;
+export const STATEMENT_MAX = 40;
+export const REASON_MAX = 200;
+
+// 목적 입력을 다듬고 검사한다. careers는 그 학생 학과의 진로 선택지다.
+export function parsePurpose(
+  raw: unknown,
+  careers: Career[],
+): { ok: true; value: PurposeInput } | { ok: false; error: string } {
+  const body = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  if (body.undecided === true) {
+    return { ok: true, value: { undecided: true, career_id: null, career_name: null, statement: null, reason: null } };
+  }
+  let careerId: string | null = null;
+  let careerName = clean(body.career_name);
+  if (typeof body.career_id === 'string' && body.career_id) {
+    const career = careers.find((c) => c.id === body.career_id);
+    if (!career) return { ok: false, error: '고른 진로를 찾을 수 없어요. 다시 골라 주세요' };
+    careerId = career.id;
+    careerName = career.short;
+  }
+  if (!careerName) return { ok: false, error: '진로를 고르거나 직접 적어 주세요' };
+  if (careerName.length > CAREER_NAME_MAX) return { ok: false, error: `진로는 ${CAREER_NAME_MAX}자까지 쓸 수 있어요` };
+  const statement = clean(body.statement) || statementOf(careerName);
+  if (statement.length > STATEMENT_MAX) return { ok: false, error: `목적 한 줄은 ${STATEMENT_MAX}자까지 쓸 수 있어요` };
+  const reason = clean(body.reason);
+  if (reason.length > REASON_MAX) return { ok: false, error: `이유는 ${REASON_MAX}자까지 쓸 수 있어요` };
+  return {
+    ok: true,
+    value: { undecided: false, career_id: careerId, career_name: careerName, statement, reason: reason || null },
+  };
+}
+
 // 로그인 뒤 어느 단계로 보낼지. 기능이 늘면 단계가 여기에 추가된다.
-export type QuestStep = 'profile' | 'home';
-export function nextStep(profile: QuestProfile | null): QuestStep {
-  return profile ? 'home' : 'profile';
+export type QuestStep = 'profile' | 'purpose' | 'home';
+export function nextStep(profile: QuestProfile | null, purpose: QuestPurpose | null): QuestStep {
+  if (!profile) return 'profile';
+  return purpose ? 'home' : 'purpose';
 }
