@@ -20,7 +20,7 @@ beforeEach(() => {
 describe('AICE 실습 API', () => {
   it('다음 문제에는 정답과 풀이가 없다', async () => {
     const s = await state();
-    expect(s.skills).toHaveLength(10);
+    expect(s.skills).toHaveLength(15);
     expect(s.question.skill).toBe('task');
     expect(s.question).not.toHaveProperty('answer');
     expect(s.question).not.toHaveProperty('explain');

@@ -2,13 +2,14 @@
 // 문제와 정답은 데이터에서 계산해 만든다. 같은 유형을 데이터만 바꿔 여러 번 낼 수 있다.
 import type { Dataset } from './datasets';
 import { allDatasets, datasetById } from './datasets';
+import { MODEL_BUILDERS, type ResultTable } from './model';
 import {
   countWhere, fillWithMode, median, missingCount, mode, numbers, pearson, round2, valueCounts, type Row,
 } from './stats';
 
 export interface Skill {
   id: string;
-  area: '과제 이해' | '탐색적 분석' | '전처리';
+  area: '과제 이해' | '탐색적 분석' | '전처리' | '모델링' | '성능 평가';
   name: string;
   tip: string; // 도구에서 어디를 보면 되는지
 }
@@ -24,7 +25,15 @@ export const SKILLS: Skill[] = [
   { id: 'top', area: '탐색적 분석', name: '가장 많은 범주 찾기', tip: '열 요약의 값별 건수에서 맨 위를 봅니다.' },
   { id: 'count2', area: '탐색적 분석', name: '두 조건에 맞는 건수 세기', tip: '조건을 두 개 걸고 남은 행 수를 봅니다.' },
   { id: 'fill', area: '전처리', name: '결측치를 최빈값으로 채우기', tip: '"결측치를 최빈값으로 채우기"를 누른 뒤 값별 건수를 봅니다.' },
+  // 여기부터는 시험 11~15번. 도구가 낸 결과 표를 읽고 해석한다.
+  { id: 'split', area: '모델링', name: '학습·검증 데이터 나누기', tip: '전체 행 수에 검증용 비율을 곱합니다.' },
+  { id: 'best', area: '모델링', name: '가장 좋은 모델 고르기', tip: '정확도는 클수록, 오차(RMSE)는 작을수록 좋습니다.' },
+  { id: 'importance', area: '성능 평가', name: '변수 중요도 읽기', tip: '중요도 값이 가장 큰 변수를 찾습니다.' },
+  { id: 'evaluate', area: '성능 평가', name: '성능 지표 계산하기', tip: '정확도 = 맞게 예측한 건수 / 전체 건수, MAE = 실제값과 예측값 차이 크기의 평균입니다.' },
+  { id: 'overfit', area: '성능 평가', name: '과적합 알아보기', tip: '학습 점수는 높은데 검증 점수가 크게 떨어지는 모델을 찾습니다.' },
 ];
+// 결과 표를 읽는 유형. 데이터 살펴보기 도구 없이 푼다.
+export const isModelSkill = (id: string) => id in MODEL_BUILDERS;
 export const skillById = (id: string) => SKILLS.find((s) => s.id === id) ?? null;
 export const MASTERY_STREAK = 3;
 
@@ -36,6 +45,7 @@ export interface Question {
   choices: string[];   // 비어 있으면 값을 직접 적는 문제
   answer: string;
   explain: string;
+  table?: ResultTable;  // 도구가 낸 결과 표 (모델·성능 평가 유형)
 }
 
 // 조사(이/가, 과/와)가 어색해지지 않게 늘 "… 열"로 끝낸다
@@ -144,7 +154,7 @@ const BUILDERS: Record<string, (d: Dataset) => Omit<Question, 'id' | 'skill' | '
 
 export function makeQuestion(skillId: string, datasetId: string): Question | null {
   const d = datasetById(datasetId);
-  const build = BUILDERS[skillId];
+  const build = BUILDERS[skillId] ?? MODEL_BUILDERS[skillId];
   if (!d || !build) return null;
   return { id: `${skillId}.${datasetId}`, skill: skillId, dataset: datasetId, ...build(d) };
 }

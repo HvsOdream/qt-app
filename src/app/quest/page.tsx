@@ -189,8 +189,8 @@ function Home({
 
         <section className="bg-white rounded-2xl shadow-sm p-5 space-y-3">
           <h2 className="font-extrabold">연계 학습</h2>
-          <p className="text-sm font-bold">AICE Basic 분석 실습</p>
-          <p className="text-sm text-slate-500 break-keep">코딩 없이 데이터를 직접 살펴보며 분석과 전처리 유형 10가지를 익힙니다.</p>
+          <p className="text-sm font-bold">AICE Basic 실습</p>
+          <p className="text-sm text-slate-500 break-keep">코딩 없이 데이터를 직접 살펴보며 분석과 전처리 유형 10가지를 익히고, 모델 결과를 읽는 유형 5가지로 이어집니다.</p>
           <button onClick={() => setView('aice')} className={btnGhost}>실습 열기</button>
         </section>
 

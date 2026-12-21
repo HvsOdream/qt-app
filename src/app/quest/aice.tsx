@@ -1,6 +1,6 @@
 'use client';
 
-// AICE Basic 분석 실습: 데이터를 직접 살펴보고 답을 찾는다.
+// AICE Basic 실습: 분석·전처리는 데이터를 직접 살펴보고, 모델·성능 평가는 결과 표를 읽고 답을 찾는다.
 // 같은 유형을 서로 다른 데이터로 연속 3회 맞히면 그 유형을 정복한다.
 import { useEffect, useMemo, useState } from 'react';
 import type { AiceState, DatasetView } from '@/lib/quest/aice/view';
@@ -72,7 +72,7 @@ export function AicePractice({ api, onBack }: { api: Api; onBack: () => void }) 
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
           <button onClick={onBack} className="text-sm text-slate-600 underline">← 메인으로</button>
-          <p className="font-black text-[#1B3F8B]">AICE Basic 분석 실습</p>
+          <p className="font-black text-[#1B3F8B]">AICE Basic 실습</p>
         </div>
       </header>
 
@@ -103,8 +103,8 @@ export function AicePractice({ api, onBack }: { api: Api; onBack: () => void }) 
 
         {state && !q && (
           <section className={card}>
-            <h2 className="text-lg font-extrabold break-keep">분석·전처리 유형 10가지를 모두 정복했어요</h2>
-            <p className="text-sm text-slate-500 break-keep">다음은 모델 학습과 성능 평가를 개념과 결과 해석 문제로 익히는 단계입니다. 곧 열립니다.</p>
+            <h2 className="text-lg font-extrabold break-keep">유형 {state.skills.length}가지를 모두 정복했어요</h2>
+            <p className="text-sm text-slate-500 break-keep">분석, 전처리, 모델 학습, 성능 평가까지 AICE Basic의 문제 유형을 한 바퀴 돌았습니다. 실제 시험에서는 KT의 AI 도구로 같은 일을 합니다.</p>
             <button onClick={onBack} className={btnPrimary}>메인으로</button>
           </section>
         )}
@@ -119,6 +119,19 @@ export function AicePractice({ api, onBack }: { api: Api; onBack: () => void }) 
             <section className={card} aria-label="문제">
               <p className="text-xs font-bold text-slate-500">{q.skillName}</p>
               <h2 className="font-extrabold break-keep" data-testid="question">{q.text}</h2>
+              {q.table && (
+                <div className="overflow-x-auto border border-slate-200 rounded-lg" data-testid="result-table">
+                  <table className="w-full text-sm">
+                    <caption className="text-left text-xs text-slate-500 px-2 py-1">{q.table.caption}</caption>
+                    <thead className="bg-slate-100"><tr>{q.table.headers.map((h, i) => <th key={i} className="px-2 py-1 text-left font-bold">{h}</th>)}</tr></thead>
+                    <tbody>
+                      {q.table.rows.map((r, i) => (
+                        <tr key={i} className="border-t border-slate-100">{r.map((c, j) => <td key={j} className="px-2 py-1">{c}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               <p className="text-sm text-slate-500 break-keep">길잡이: {q.tip}</p>
               {!result ? (
                 <form onSubmit={submit} className="space-y-3">
@@ -153,7 +166,7 @@ export function AicePractice({ api, onBack }: { api: Api; onBack: () => void }) 
               )}
             </section>
 
-            <Explorer key={q.id} dataset={dataset} />
+            {q.explore && <Explorer key={q.id} dataset={dataset} />}
           </>
         )}
       </main>
