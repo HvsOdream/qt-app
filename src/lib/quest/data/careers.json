@@ -1,0 +1,649 @@
+{
+ "AI게임융합학과": [
+  {
+   "id": "ai-svc",
+   "name": "AI 서비스 개발자 (LLM 앱)",
+   "short": "AI 서비스 개발자",
+   "desc": "LLM·생성형 AI API를 서비스에 붙여 챗봇, 문서 요약, 추천 같은 기능을 만듭니다.",
+   "skills": [
+    "Python",
+    "LLM API",
+    "프롬프트 엔지니어링",
+    "RAG·벡터 DB",
+    "REST API",
+    "Docker"
+   ],
+   "certs": [
+    "AICE Associate",
+    "AWS Certified AI Practitioner",
+    "정보처리산업기사"
+   ],
+   "courses": [
+    {
+     "name": "프로그래밍기초Ⅱ",
+     "semester": "1-2"
+    },
+    {
+     "name": "인공지능응용프로그래밍",
+     "semester": null
+    },
+    {
+     "name": "생성형인공지능",
+     "semester": "3-1"
+    },
+    {
+     "name": "AI클라우드활용",
+     "semester": "3-1"
+    },
+    {
+     "name": "AI플랫폼활용",
+     "semester": null
+    }
+   ],
+   "portfolio": "배포된 RAG 챗봇, 사용 데모 영상, GitHub 코드와 설계 설명"
+  },
+  {
+   "id": "ml",
+   "name": "머신러닝 엔지니어 (주니어)",
+   "short": "머신러닝 엔지니어",
+   "desc": "데이터를 학습시켜 예측·분류·인식 모델을 만들고 성능을 개선합니다.",
+   "skills": [
+    "Python",
+    "scikit-learn",
+    "PyTorch",
+    "통계·선형대수 기초",
+    "실험 관리"
+   ],
+   "certs": [
+    "AICE Associate",
+    "AICE Professional",
+    "ADsP"
+   ],
+   "courses": [
+    {
+     "name": "AI&게임 기초수학",
+     "semester": "1-1"
+    },
+    {
+     "name": "프로그래밍기초Ⅱ",
+     "semester": "1-2"
+    },
+    {
+     "name": "머신러닝",
+     "semester": null
+    },
+    {
+     "name": "딥러닝실습",
+     "semester": "2-2"
+    },
+    {
+     "name": "데이터마이닝",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "공개 데이터 대회 참가 기록, 모델 비교 실험 리포트"
+  },
+  {
+   "id": "da",
+   "name": "데이터 분석가",
+   "short": "데이터 분석가",
+   "desc": "서비스와 게임 데이터를 분석해 지표를 만들고 의사 결정을 돕습니다.",
+   "skills": [
+    "SQL",
+    "R 또는 Python",
+    "통계",
+    "시각화·BI 도구",
+    "리포트 작성"
+   ],
+   "certs": [
+    "SQLD",
+    "ADsP",
+    "빅데이터분석기사 (졸업 후)"
+   ],
+   "courses": [
+    {
+     "name": "데이터분석기획",
+     "semester": null
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "빅데이터분석실습(R)",
+     "semester": "2-2"
+    },
+    {
+     "name": "데이터마이닝",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "공개 데이터 분석 보고서, 게임 지표 대시보드"
+  },
+  {
+   "id": "mlops",
+   "name": "AI 클라우드·MLOps 엔지니어",
+   "short": "AI 클라우드·MLOps 엔지니어",
+   "desc": "AI 모델과 서비스가 클라우드에서 안정적으로 돌아가도록 배포·운영 환경을 만듭니다.",
+   "skills": [
+    "Linux",
+    "Docker",
+    "AWS 등 클라우드",
+    "CI/CD",
+    "모니터링 도구"
+   ],
+   "certs": [
+    "AWS Certified Cloud Practitioner",
+    "리눅스마스터 2급",
+    "네트워크관리사 2급"
+   ],
+   "courses": [
+    {
+     "name": "컴퓨터사이언스입문",
+     "semester": "1-1"
+    },
+    {
+     "name": "네트워크실무",
+     "semester": "2-2"
+    },
+    {
+     "name": "AI클라우드활용",
+     "semester": "3-1"
+    },
+    {
+     "name": "AI플랫폼활용",
+     "semester": null
+    }
+   ],
+   "portfolio": "클라우드에 배포한 AI API와 아키텍처 구성도"
+  },
+  {
+   "id": "phys",
+   "name": "피지컬 AI·엣지 AI 개발자",
+   "short": "피지컬 AI·엣지 AI 개발자",
+   "desc": "카메라·센서 데이터를 AI로 인식해 로봇과 기기를 움직이는 시스템을 만듭니다.",
+   "skills": [
+    "Python·C",
+    "OpenCV",
+    "객체 인식 모델",
+    "ROS 2",
+    "엣지 보드"
+   ],
+   "certs": [
+    "정보처리산업기사",
+    "AICE Professional"
+   ],
+   "courses": [
+    {
+     "name": "프로그래밍기초Ⅰ",
+     "semester": "1-1"
+    },
+    {
+     "name": "딥러닝실습",
+     "semester": "2-2"
+    },
+    {
+     "name": "유전알고리즘",
+     "semester": "2-2"
+    },
+    {
+     "name": "피지컬AI",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "실제 기기가 움직이는 영상, 시뮬레이션 데모"
+  },
+  {
+   "id": "aidata",
+   "name": "AI 데이터 큐레이터·AI 트레이너",
+   "short": "AI 데이터 큐레이터·AI 트레이너",
+   "desc": "AI 학습용 데이터를 설계·가공·검수하고 생성형 AI의 답변 품질을 평가합니다.",
+   "skills": [
+    "데이터 품질 기준",
+    "라벨링 도구",
+    "프롬프트 평가",
+    "기초 Python·Excel"
+   ],
+   "certs": [
+    "AICE Basic",
+    "AICE Associate",
+    "컴퓨터활용능력 2급"
+   ],
+   "courses": [
+    {
+     "name": "인공지능의 이해",
+     "semester": "1-1"
+    },
+    {
+     "name": "데이터분석기획",
+     "semester": null
+    },
+    {
+     "name": "생성형인공지능",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "직접 구축한 데이터셋과 품질 가이드 문서"
+  },
+  {
+   "id": "gclient",
+   "name": "게임 클라이언트 프로그래머",
+   "short": "게임 클라이언트 프로그래머",
+   "desc": "플레이어가 보고 조작하는 게임 화면, 캐릭터, UI, 연출을 코드로 구현합니다.",
+   "skills": [
+    "C#",
+    "Unity",
+    "게임 수학",
+    "디버깅·프로파일링",
+    "Git"
+   ],
+   "certs": [
+    "Unity Certified User: Programmer",
+    "Unity Certified Associate: Programmer",
+    "게임프로그래밍전문가"
+   ],
+   "courses": [
+    {
+     "name": "객체지향프로그래밍(C#)",
+     "semester": "1-2"
+    },
+    {
+     "name": "자료구조와알고리즘",
+     "semester": "1-2"
+    },
+    {
+     "name": "게임엔진활용",
+     "semester": null
+    },
+    {
+     "name": "2D게임프로그래밍",
+     "semester": null
+    },
+    {
+     "name": "3D게임프로그래밍",
+     "semester": "2-2"
+    }
+   ],
+   "portfolio": "플레이 가능한 빌드, 플레이 영상, 핵심 코드 설명 문서"
+  },
+  {
+   "id": "gserver",
+   "name": "게임 서버 프로그래머",
+   "short": "게임 서버 프로그래머",
+   "desc": "여러 플레이어가 함께하는 게임의 서버, 데이터 저장, 실시간 동기화를 만듭니다.",
+   "skills": [
+    "C#/.NET",
+    "소켓·비동기 처리",
+    "SQL",
+    "Linux",
+    "클라우드"
+   ],
+   "certs": [
+    "정보처리산업기사",
+    "SQLD",
+    "네트워크관리사 2급",
+    "리눅스마스터 2급"
+   ],
+   "courses": [
+    {
+     "name": "자료구조와알고리즘",
+     "semester": "1-2"
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "네트워크실무",
+     "semester": "2-2"
+    },
+    {
+     "name": "게임서버프로그래밍",
+     "semester": null
+    }
+   ],
+   "portfolio": "멀티플레이 데모, 서버 구조도, 부하 테스트 결과"
+  },
+  {
+   "id": "gplan",
+   "name": "게임 기획자 (시스템·레벨·콘텐츠)",
+   "short": "게임 기획자",
+   "desc": "게임의 규칙, 성장, 레벨, 콘텐츠를 설계해 문서와 데이터로 개발팀에 전달합니다.",
+   "skills": [
+    "기획서 작성",
+    "Excel 데이터 설계",
+    "엔진 레벨 도구",
+    "밸런싱 수식",
+    "협업 커뮤니케이션"
+   ],
+   "certs": [
+    "게임기획전문가",
+    "컴퓨터활용능력 2급"
+   ],
+   "courses": [
+    {
+     "name": "게임기획의 이해",
+     "semester": "1-2"
+    },
+    {
+     "name": "게임기획서작성",
+     "semester": null
+    },
+    {
+     "name": "게임스토리보드",
+     "semester": "2-2"
+    },
+    {
+     "name": "게임레벨디자인",
+     "semester": null
+    }
+   ],
+   "portfolio": "기획서 묶음, 데이터 테이블, 엔진으로 만든 레벨 플레이 영상"
+  },
+  {
+   "id": "gqa",
+   "name": "게임 QA 엔지니어",
+   "short": "게임 QA 엔지니어",
+   "desc": "출시 전후 게임을 체계적으로 테스트해 버그를 찾고 품질을 보증합니다.",
+   "skills": [
+    "테스트 설계",
+    "버그 트래커",
+    "기초 SQL",
+    "스크립트 자동화 기초"
+   ],
+   "certs": [
+    "ISTQB CTFL",
+    "정보처리기능사"
+   ],
+   "courses": [
+    {
+     "name": "게임엔진활용",
+     "semester": null
+    },
+    {
+     "name": "캡스톤디자인프로젝트Ⅱ",
+     "semester": "3-1"
+    },
+    {
+     "name": "게임운영과테스팅",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "테스트 계획서와 버그 리포트 샘플, 캡스톤 프로젝트 QA 기록"
+  },
+  {
+   "id": "glive",
+   "name": "게임 라이브 운영·사업 PM",
+   "short": "게임 라이브 운영·사업 PM",
+   "desc": "출시된 게임의 이벤트, 업데이트, 커뮤니티, 매출 지표를 관리합니다.",
+   "skills": [
+    "SQL·Excel 지표 분석",
+    "운영 계획 수립",
+    "커뮤니케이션",
+    "마케팅 이해"
+   ],
+   "certs": [
+    "ADsP",
+    "SQLD",
+    "컴퓨터활용능력 2급"
+   ],
+   "courses": [
+    {
+     "name": "데이터분석기획",
+     "semester": null
+    },
+    {
+     "name": "게임출시와마케팅",
+     "semester": "3-2"
+    },
+    {
+     "name": "게임운영과테스팅",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "가상 게임의 운영 계획서와 지표 분석 리포트"
+  },
+  {
+   "id": "ugc",
+   "name": "UGC 플랫폼 게임 크리에이터",
+   "short": "UGC 플랫폼 게임 크리에이터",
+   "desc": "Roblox·UEFN 같은 플랫폼 위에서 게임을 만들고 운영해 수익을 냅니다.",
+   "skills": [
+    "Luau 또는 Verse",
+    "레벨 디자인",
+    "커뮤니티 운영",
+    "수익 지표 관리"
+   ],
+   "certs": [],
+   "courses": [
+    {
+     "name": "게임엔진활용",
+     "semester": null
+    },
+    {
+     "name": "크리에이터플랫폼게임개발",
+     "semester": "3-1"
+    },
+    {
+     "name": "게임출시와마케팅",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "공개한 게임 링크, 방문자·수익 지표"
+  },
+  {
+   "id": "gai",
+   "name": "게임 AI 프로그래머·테크니컬 디자이너",
+   "short": "게임 AI 프로그래머·테크니컬 디자이너",
+   "desc": "NPC 행동, 적 AI, 절차적 생성, AI 도구를 만들어 게임에 지능을 더합니다.",
+   "skills": [
+    "C#·Python",
+    "Unity",
+    "행동 트리",
+    "ML-Agents",
+    "LLM API"
+   ],
+   "certs": [
+    "Unity Certified Associate: Programmer",
+    "AICE Associate"
+   ],
+   "courses": [
+    {
+     "name": "인공지능응용프로그래밍",
+     "semester": null
+    },
+    {
+     "name": "게임AI에이전트설계",
+     "semester": "2-2"
+    },
+    {
+     "name": "3D게임프로그래밍",
+     "semester": "2-2"
+    },
+    {
+     "name": "생성형인공지능",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "지능형 NPC 데모 영상과 구조 설명"
+  },
+  {
+   "id": "web",
+   "name": "웹 프론트엔드·풀스택 개발자",
+   "short": "웹 프론트엔드·풀스택 개발자",
+   "desc": "웹 서비스의 화면과 서버를 만들어 사용자가 쓰는 웹 서비스를 완성합니다.",
+   "skills": [
+    "HTML·CSS·JavaScript",
+    "React",
+    "Node.js",
+    "SQL",
+    "Git"
+   ],
+   "certs": [
+    "정보처리산업기사",
+    "SQLD"
+   ],
+   "courses": [
+    {
+     "name": "웹콘텐츠프로그래밍기초",
+     "semester": "2-1"
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "웹콘텐츠프로그래밍실무",
+     "semester": "2-2"
+    }
+   ],
+   "portfolio": "배포된 웹 서비스와 GitHub 저장소"
+  },
+  {
+   "id": "backend",
+   "name": "백엔드·DB 개발자",
+   "short": "백엔드·DB 개발자",
+   "desc": "서비스의 데이터와 비즈니스 로직을 처리하는 서버와 API를 만듭니다.",
+   "skills": [
+    "Node.js 또는 C#/.NET",
+    "SQL",
+    "REST API",
+    "Linux"
+   ],
+   "certs": [
+    "정보처리산업기사",
+    "SQLD",
+    "리눅스마스터 2급"
+   ],
+   "courses": [
+    {
+     "name": "자료구조와알고리즘",
+     "semester": "1-2"
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "응용프로그래밍역량강화",
+     "semester": "2-1"
+    },
+    {
+     "name": "웹콘텐츠프로그래밍실무",
+     "semester": "2-2"
+    }
+   ],
+   "portfolio": "API 문서, DB 설계서, 배포된 서버"
+  },
+  {
+   "id": "si",
+   "name": "SI·응용 SW 개발자",
+   "short": "SI·응용 SW 개발자",
+   "desc": "기업과 공공기관이 쓰는 업무 시스템을 요구 사항에 맞춰 개발하고 유지보수합니다.",
+   "skills": [
+    "C#·Java 계열 언어",
+    "SQL",
+    "웹 기초",
+    "문서 작성"
+   ],
+   "certs": [
+    "정보처리산업기사",
+    "SQLD",
+    "COS Pro 2급",
+    "정보처리기사 (졸업 후)"
+   ],
+   "courses": [
+    {
+     "name": "객체지향프로그래밍(C#)",
+     "semester": "1-2"
+    },
+    {
+     "name": "데이터베이스실무",
+     "semester": "2-1"
+    },
+    {
+     "name": "응용프로그래밍역량강화",
+     "semester": "2-1"
+    },
+    {
+     "name": "심화프로그래밍역량강화",
+     "semester": "3-1"
+    },
+    {
+     "name": "AI&GAME 직무역량강화",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "취득 자격증과 캡스톤 업무 시스템 프로젝트"
+  },
+  {
+   "id": "infra",
+   "name": "IT 인프라·시스템 운영 엔지니어",
+   "short": "IT 인프라·시스템 운영 엔지니어",
+   "desc": "서버, 네트워크, 클라우드를 구축·운영하고 장애에 대응합니다.",
+   "skills": [
+    "Linux",
+    "네트워크",
+    "클라우드",
+    "스크립트 자동화"
+   ],
+   "certs": [
+    "네트워크관리사 2급",
+    "리눅스마스터 2급",
+    "AWS Certified Cloud Practitioner",
+    "정보처리산업기사"
+   ],
+   "courses": [
+    {
+     "name": "컴퓨터사이언스입문",
+     "semester": "1-1"
+    },
+    {
+     "name": "네트워크실무",
+     "semester": "2-2"
+    },
+    {
+     "name": "AI클라우드활용",
+     "semester": "3-1"
+    }
+   ],
+   "portfolio": "직접 구축한 서버·네트워크 구성도와 운영 기록"
+  },
+  {
+   "id": "startup",
+   "name": "창업·1인 개발자",
+   "short": "창업·1인 개발자",
+   "desc": "자신의 아이디어로 게임이나 AI 서비스를 만들어 출시하고 사업으로 키웁니다.",
+   "skills": [
+    "빠른 프로토타이핑",
+    "사업계획서",
+    "마케팅",
+    "지표 기반 개선"
+   ],
+   "certs": [],
+   "courses": [
+    {
+     "name": "캡스톤디자인프로젝트Ⅰ",
+     "semester": "2-2"
+    },
+    {
+     "name": "AI&GAME 취업과창업",
+     "semester": "3-1"
+    },
+    {
+     "name": "캡스톤디자인프로젝트Ⅱ",
+     "semester": "3-1"
+    },
+    {
+     "name": "게임출시와마케팅",
+     "semester": "3-2"
+    },
+    {
+     "name": "캡스톤디자인프로젝트Ⅲ",
+     "semester": "3-2"
+    }
+   ],
+   "portfolio": "출시 제품, 사업계획서, 지원사업 선정 이력"
+  }
+ ]
+}
