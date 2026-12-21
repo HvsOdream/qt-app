@@ -8,6 +8,7 @@ import { CLARITY_LABEL, type QuestProfile, type QuestPurpose, type QuestRole } f
 import { LoginScreen } from './login';
 import { ProfileForm } from './profile';
 import { PurposeForm } from './purpose';
+import { AicePractice } from './aice';
 import { PlanIntro, PlanSteps, usePlan } from './plan';
 import { TeacherTools } from './teacher-tools';
 import { btnGhost, btnPrimary, json, type Api } from './ui';
@@ -24,7 +25,7 @@ type Gate = 'checking' | 'login' | 'ready' | 'error';
 // 앞으로 붙일 기능. 만들어지는 대로 홈에서 열린다.
 const COMING = [
   { title: '스킬트리', desc: '해 온 일이 스킬과 업적으로 쌓입니다.' },
-  { title: '자격증 학습', desc: 'AI가 추천한 자격증을 짧은 퀘스트로 공부합니다.' },
+  { title: '컴퓨터활용능력 2급 필기', desc: '기출 문제를 짧은 퀘스트로 공부합니다.' },
 ];
 
 function Center({ children }: { children: React.ReactNode }) {
@@ -147,6 +148,8 @@ function Home({
 }) {
   // 학과·학년·목적이 바뀌면 계획을 다시 받는다
   const plan = usePlan(api, `${p.department}|${p.grade}|${purpose.updated_at}`);
+  const [view, setView] = useState<'home' | 'aice'>('home');
+  if (view === 'aice') return <AicePractice api={api} onBack={() => setView('home')} />;
   if (intro) return <PlanIntro name={p.name} state={plan.state} retry={plan.retry} onDone={onIntroDone} />;
 
   return (
@@ -181,7 +184,14 @@ function Home({
 
         <section className="bg-white rounded-2xl shadow-sm p-5 space-y-4">
           <h2 className="font-extrabold">학내 AI가 고른 내 계획</h2>
-          <PlanSteps state={plan.state} retry={plan.retry} />
+          <PlanSteps state={plan.state} retry={plan.retry} onOpenCert={() => setView('aice')} />
+        </section>
+
+        <section className="bg-white rounded-2xl shadow-sm p-5 space-y-3">
+          <h2 className="font-extrabold">연계 학습</h2>
+          <p className="text-sm font-bold">AICE Basic 분석 실습</p>
+          <p className="text-sm text-slate-500 break-keep">코딩 없이 데이터를 직접 살펴보며 분석과 전처리 유형 10가지를 익힙니다.</p>
+          <button onClick={() => setView('aice')} className={btnGhost}>실습 열기</button>
         </section>
 
         <section className="bg-white rounded-2xl shadow-sm p-5 space-y-3">

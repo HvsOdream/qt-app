@@ -2,6 +2,7 @@
 // 화면과 API는 이 인터페이스만 보므로, 나중에 DB를 옮겨도(Azure 등) 여기만 바꾸면 된다.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getServiceClient } from '@/lib/supabase';
+import type { SkillProgress } from './aice/questions';
 import type { PlanStep, QuestPlan } from './plan';
 import type { ProfileInput, PurposeInput, QuestProfile, QuestPurpose } from './types';
 
@@ -12,6 +13,9 @@ export interface QuestStore {
   savePurpose(userId: string, input: PurposeInput): Promise<QuestPurpose>;
   getPlan(userId: string): Promise<QuestPlan | null>;
   savePlan(userId: string, plan: { steps: PlanStep[]; basis: string; ai_written: boolean }): Promise<QuestPlan>;
+  // 트랙(예: 'aice-basic')의 유형별 정복 기록
+  getSkillProgress(userId: string, track: string): Promise<Record<string, SkillProgress>>;
+  saveSkillProgress(userId: string, track: string, skill: string, progress: SkillProgress): Promise<void>;
 }
 
 export class MemoryQuestStore implements QuestStore {
@@ -51,6 +55,17 @@ export class MemoryQuestStore implements QuestStore {
     const row: QuestPlan = { user_id: userId, ...plan, created_at: new Date().toISOString() };
     this.plans.set(userId, row);
     return row;
+  }
+
+  progress = new Map<string, Record<string, SkillProgress>>();
+
+  async getSkillProgress(userId: string, track: string) {
+    return { ...(this.progress.get(`${userId}|${track}`) ?? {}) };
+  }
+
+  async saveSkillProgress(userId: string, track: string, skill: string, progress: SkillProgress) {
+    const key = `${userId}|${track}`;
+    this.progress.set(key, { ...(this.progress.get(key) ?? {}), [skill]: progress });
   }
 }
 
@@ -110,6 +125,26 @@ export class SupabaseQuestStore implements QuestStore {
       .single();
     if (error) throw new Error(error.message);
     return data as QuestPlan;
+  }
+
+  async getSkillProgress(userId: string, track: string) {
+    const { data, error } = await this.db
+      .from('quest_skill_progress')
+      .select('skill, streak, mastered_at, attempts, correct')
+      .eq('user_id', userId).eq('track', track);
+    if (error) throw new Error(error.message);
+    const out: Record<string, SkillProgress> = {};
+    for (const r of data ?? []) {
+      out[r.skill] = { streak: r.streak ?? [], mastered_at: r.mastered_at, attempts: r.attempts, correct: r.correct };
+    }
+    return out;
+  }
+
+  async saveSkillProgress(userId: string, track: string, skill: string, progress: SkillProgress) {
+    const { error } = await this.db
+      .from('quest_skill_progress')
+      .upsert({ user_id: userId, track, skill, ...progress, updated_at: new Date().toISOString() }, { onConflict: 'user_id,track,skill' });
+    if (error) throw new Error(error.message);
   }
 }
 

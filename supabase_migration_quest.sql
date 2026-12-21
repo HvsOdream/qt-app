@@ -55,3 +55,19 @@ CREATE TABLE IF NOT EXISTS quest_plans (
 );
 
 ALTER TABLE quest_plans ENABLE ROW LEVEL SECURITY;
+
+-- 실습 트랙의 유형별 정복 기록 (AICE Basic 분석 실습).
+-- 같은 유형을 서로 다른 데이터로 연속 3회 맞히면 mastered_at이 찍힌다.
+CREATE TABLE IF NOT EXISTS quest_skill_progress (
+  user_id     text NOT NULL,
+  track       text NOT NULL,                       -- 'aice-basic'
+  skill       text NOT NULL,                       -- 문제 유형 id
+  streak      jsonb NOT NULL DEFAULT '[]'::jsonb,  -- 이번 연속 정답에 쓰인 데이터 id
+  mastered_at timestamptz,
+  attempts    integer NOT NULL DEFAULT 0,
+  correct     integer NOT NULL DEFAULT 0,
+  updated_at  timestamptz DEFAULT now(),
+  PRIMARY KEY (user_id, track, skill)
+);
+
+ALTER TABLE quest_skill_progress ENABLE ROW LEVEL SECURITY;
